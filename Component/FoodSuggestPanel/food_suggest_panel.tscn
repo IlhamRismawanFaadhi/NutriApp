@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c4qmwpkrkhpb4"]
 
 [ext_resource type="Script" uid="uid://dunijsifjyq53" path="res://Component/FoodSuggestPanel/Script/food_suggest_panel.gd" id="1_xu600"]
+[ext_resource type="Texture2D" uid="uid://cqps4ijdiv3t4" path="res://Asset/Icon/PNG/Black/2x/menuGrid.png" id="2_jfoer"]
 [ext_resource type="FontFile" uid="uid://drhtif4f5mw2" path="res://Asset/Font/Ubuntu/Ubuntu-Regular.ttf" id="2_xu600"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_km2r4"]
@@ -62,6 +63,7 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_km2r4")
 [node name="FoodTexture" type="TextureRect" parent="Container" unique_id=2003323562]
 layout_mode = 2
 size_flags_horizontal = 3
+texture = ExtResource("2_jfoer")
 expand_mode = 1
 stretch_mode = 5
 
