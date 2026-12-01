@@ -383,17 +383,9 @@ func _on_log_this_meal_pressed() -> void:
 		"calories": int(round(f_cal))
 	}
 	
-	# Tambahkan ke UI AddedLog dan simpan ke file akun via Global
+	# Tambahkan ke UI AddedLog dan simpan ke file akun via Global saja (tanpa append ke progress makanan)
 	_instantiate_log_food_card(entry, texture_makanan_input.texture)
 	Global.add_logged_food(entry)
-	
-	# Tambahkan ke progres gizi hari ini
-	calories += f_cal
-	protein += f_pro
-	carbo += f_carb
-	fat += f_fat
-	meals += 1
-	record_today_nutrition(0, 1)
 
 func _on_suggested_pressed() -> void:
 	chage_display_by_index(1)
