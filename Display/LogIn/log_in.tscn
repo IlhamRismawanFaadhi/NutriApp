@@ -1,8 +1,20 @@
 [gd_scene format=3 uid="uid://bml4sh3myf050"]
 
-[ext_resource type="Theme" uid="uid://8x2otwdhs6w5" path="res://Saves/Theme/MainUI.tres" id="1_p4row"]
+[ext_resource type="Theme" uid="uid://bjn2g4jdcu67v" path="res://addons/gohud/themes/gohud_dark.tres" id="1_udqdb"]
 [ext_resource type="Script" uid="uid://cfa53h2otyr60" path="res://Display/LogIn/Script/log_in.gd" id="2_i2dby"]
-[ext_resource type="LabelSettings" uid="uid://d21ptc017ufca" path="res://Saves/Theme/LabelTitle.tres" id="2_yv1gd"]
+[ext_resource type="Script" uid="uid://bgjc7haryrhuh" path="res://Display/LogIn/Script/password.gd" id="3_cu5h1"]
+[ext_resource type="Texture2D" uid="uid://cjsd1frywsc1b" path="res://addons/gohud/icons/default/eye.svg" id="4_cu5h1"]
+[ext_resource type="Texture2D" uid="uid://b6khil8hh5b38" path="res://addons/gohud/icons/default/eye_off.svg" id="5_0crr8"]
+[ext_resource type="Texture2D" uid="uid://xhhmgyffm88i" path="res://addons/gohud/icons/default/Google.svg" id="5_udqdb"]
+[ext_resource type="FontVariation" uid="uid://cl1ghml6fsl2n" path="res://Asset/Font/tress_font/UiFont.tres" id="6_0crr8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bhunq"]
+font_size = 62
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_riqys"]
+font = ExtResource("6_0crr8")
+font_color = Color(0.93193763, 0.013611136, 0, 1)
 
 [node name="LogIn" type="Control" unique_id=61337991]
 layout_mode = 3
@@ -11,7 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_p4row")
+theme = ExtResource("1_udqdb")
 script = ExtResource("2_i2dby")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1375432197]
@@ -21,49 +33,341 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.5521, 0.5819679, 0.6072762, 1)
 
-[node name="LogIn" type="VBoxContainer" parent="." unique_id=1106285464]
+[node name="Welcome" type="VBoxContainer" parent="." unique_id=1986761790]
+visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.224
-anchor_top = 0.37300003
-anchor_right = 0.776
-anchor_bottom = 0.62700003
-offset_left = -0.11000061
-offset_top = 0.18798828
-offset_right = 0.10998535
-offset_bottom = 6.8119507
+anchor_left = 0.082
+anchor_right = 0.90300006
+anchor_bottom = 1.0
+offset_left = 0.01999855
+offset_right = -0.17001343
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="LogIn" unique_id=1056811659]
+[node name="HSeparator4" type="HSeparator" parent="Welcome" unique_id=967463037]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Nutri App"
-label_settings = ExtResource("2_yv1gd")
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_stretch_ratio = 3.05
 
-[node name="HSeparator2" type="HSeparator" parent="LogIn" unique_id=1212599558]
+[node name="Label" type="Label" parent="Welcome" unique_id=469294049]
 layout_mode = 2
+text = "Welcome"
+label_settings = SubResource("LabelSettings_bhunq")
+horizontal_alignment = 1
 
-[node name="Email" type="TextEdit" parent="LogIn" unique_id=590697618]
+[node name="HSeparator2" type="HSeparator" parent="Welcome" unique_id=937010265]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.32
+
+[node name="LogInPage" type="Button" parent="Welcome" unique_id=1766185336]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Log in"
+
+[node name="SignUpPage" type="Button" parent="Welcome" unique_id=1163249720]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Sign Up"
+
+[node name="HSeparator3" type="HSeparator" parent="Welcome" unique_id=1829188292]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.0
+
+[node name="Register" type="VBoxContainer" parent="." unique_id=519131528]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.082
+anchor_right = 0.90300006
+anchor_bottom = 1.0
+offset_left = 0.01999855
+offset_right = -0.17001343
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSeparator4" type="HSeparator" parent="Register" unique_id=15687178]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.05
+
+[node name="Label" type="Label" parent="Register" unique_id=1551583646]
+layout_mode = 2
+text = "Sign Up"
+label_settings = SubResource("LabelSettings_bhunq")
+
+[node name="HSeparator2" type="HSeparator" parent="Register" unique_id=1891218459]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.32
+
+[node name="Email" type="LineEdit" parent="Register" unique_id=1474205995]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_vertical = 3
 placeholder_text = "Email"
 
-[node name="Password" type="TextEdit" parent="LogIn" unique_id=1825999497]
+[node name="Password" type="LineEdit" parent="Register" unique_id=701023889]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "Password 8 character"
+secret = true
+script = ExtResource("3_cu5h1")
+
+[node name="VisibleButton" type="TextureButton" parent="Register/Password" unique_id=2116217207]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.86300004
+anchor_top = 0.042000003
+anchor_right = 0.9710001
+anchor_bottom = 0.95800006
+offset_left = 0.100997925
+offset_top = -0.01600027
+offset_right = -0.015014648
+offset_bottom = 0.01599884
+grow_horizontal = 0
+grow_vertical = 2
+stretch_mode = 5
+
+[node name="Enable" type="TextureRect" parent="Register/Password/VisibleButton" unique_id=1940095978]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_cu5h1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Disable" type="TextureRect" parent="Register/Password/VisibleButton" unique_id=2143834752]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_0crr8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ConfirmPassword" type="LineEdit" parent="Register" unique_id=526831244]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "Confirm Password"
+secret = true
+script = ExtResource("3_cu5h1")
+
+[node name="VisibleButton" type="TextureButton" parent="Register/ConfirmPassword" unique_id=1537045221]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.86300004
+anchor_top = 0.042000003
+anchor_right = 0.9710001
+anchor_bottom = 0.95800006
+offset_left = 0.100997925
+offset_top = -0.01600027
+offset_right = -0.015014648
+offset_bottom = 0.01599884
+grow_horizontal = 0
+grow_vertical = 2
+stretch_mode = 5
+
+[node name="Enable" type="TextureRect" parent="Register/ConfirmPassword/VisibleButton" unique_id=2022161445]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_cu5h1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Disable" type="TextureRect" parent="Register/ConfirmPassword/VisibleButton" unique_id=665752622]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_0crr8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HSeparator" type="HSeparator" parent="Register" unique_id=2076798265]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+offset_transform_enabled = true
+
+[node name="InvalidWarningLabel" type="Label" parent="Register" unique_id=814189271]
+visible = false
+layout_mode = 2
+text = "Your password are too weak"
+label_settings = SubResource("LabelSettings_riqys")
+horizontal_alignment = 1
+
+[node name="SignupWithGoogle" type="Button" parent="Register" unique_id=764109333]
+visible = false
+layout_mode = 2
+text = "Sign up with Google"
+icon = ExtResource("5_udqdb")
+icon_alignment = 2
+expand_icon = true
+
+[node name="Signup" type="Button" parent="Register" unique_id=1121088986]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Sign Up"
+
+[node name="SwitchLogin" type="Button" parent="Register" unique_id=17223408]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.8839023, 0.31010464, 1)
+theme_override_colors/font_hover_color = Color(0.06494795, 0.09544986, 0.13555488, 1)
+text = "Do you have account? click here"
+flat = true
+
+[node name="HSeparator3" type="HSeparator" parent="Register" unique_id=162424899]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.0
+
+[node name="LogIn" type="VBoxContainer" parent="." unique_id=1106285464]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.082
+anchor_right = 0.90300006
+anchor_bottom = 1.0
+offset_left = 0.01999855
+offset_right = -0.17001343
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSeparator4" type="HSeparator" parent="LogIn" unique_id=2072009332]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.05
+
+[node name="Label" type="Label" parent="LogIn" unique_id=323691901]
+layout_mode = 2
+text = "Login"
+label_settings = SubResource("LabelSettings_bhunq")
+
+[node name="HSeparator2" type="HSeparator" parent="LogIn" unique_id=1212599558]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.32
+
+[node name="Email" type="LineEdit" parent="LogIn" unique_id=1028495531]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "Email"
+
+[node name="Password" type="LineEdit" parent="LogIn" unique_id=1824757934]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_vertical = 3
 placeholder_text = "Password"
+secret = true
+script = ExtResource("3_cu5h1")
+
+[node name="VisibleButton" type="TextureButton" parent="LogIn/Password" unique_id=448981446]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.86300004
+anchor_top = 0.042000003
+anchor_right = 0.9710001
+anchor_bottom = 0.95800006
+offset_left = 0.100997925
+offset_top = -0.01600027
+offset_right = -0.015014648
+offset_bottom = 0.01599884
+grow_horizontal = 0
+grow_vertical = 2
+stretch_mode = 5
+
+[node name="Enable" type="TextureRect" parent="LogIn/Password/VisibleButton" unique_id=1453762529]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_cu5h1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Disable" type="TextureRect" parent="LogIn/Password/VisibleButton" unique_id=375176461]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_0crr8")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="HSeparator" type="HSeparator" parent="LogIn" unique_id=112233285]
 layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+offset_transform_enabled = true
 
-[node name="Button" type="Button" parent="LogIn" unique_id=1957456318]
+[node name="InvalidWarningLabel" type="Label" parent="LogIn" unique_id=1908414435]
+visible = false
+layout_mode = 2
+text = "Your password are too weak"
+label_settings = SubResource("LabelSettings_riqys")
+horizontal_alignment = 1
+
+[node name="LoginWithGoogle" type="Button" parent="LogIn" unique_id=1095194031]
+visible = false
+layout_mode = 2
+text = "Login with Google"
+icon = ExtResource("5_udqdb")
+icon_alignment = 2
+expand_icon = true
+
+[node name="LoginButton" type="Button" parent="LogIn" unique_id=1957456318]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Log In"
 
-[connection signal="pressed" from="LogIn/Button" to="." method="_on_button_pressed"]
+[node name="SwitchRegister" type="Button" parent="LogIn" unique_id=1028394370]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.8839023, 0.31010464, 1)
+theme_override_colors/font_hover_color = Color(0.06494795, 0.09544986, 0.13555488, 1)
+text = "Don’t have an account ? click here"
+flat = true
+
+[node name="HSeparator3" type="HSeparator" parent="LogIn" unique_id=712940874]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 4.0
+
+[connection signal="pressed" from="Welcome/LogInPage" to="." method="_on_log_in_page_pressed"]
+[connection signal="pressed" from="Welcome/SignUpPage" to="." method="_on_sign_up_page_pressed"]
+[connection signal="pressed" from="Register/Password/VisibleButton" to="Register/Password" method="_on_visible_button_pressed"]
+[connection signal="pressed" from="Register/ConfirmPassword/VisibleButton" to="Register/ConfirmPassword" method="_on_visible_button_pressed"]
+[connection signal="pressed" from="Register/SignupWithGoogle" to="." method="_on_signup_with_google_pressed"]
+[connection signal="pressed" from="Register/Signup" to="." method="_on_signup_pressed"]
+[connection signal="pressed" from="Register/SwitchLogin" to="." method="_on_switch_login_pressed"]
+[connection signal="pressed" from="LogIn/Password/VisibleButton" to="LogIn/Password" method="_on_visible_button_pressed"]
+[connection signal="pressed" from="LogIn/LoginWithGoogle" to="." method="_on_login_with_google_pressed"]
+[connection signal="pressed" from="LogIn/LoginButton" to="." method="_on_login_button_pressed"]
+[connection signal="pressed" from="LogIn/SwitchRegister" to="." method="_on_switch_register_pressed"]

@@ -632,12 +632,7 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
-[sub_resource type="StyleBoxFlat" id="separator"]
-content_margin_left = 0.0
-content_margin_top = 0.5
-content_margin_right = 0.0
-content_margin_bottom = 0.5
-bg_color = Color(0.321606, 0.385234, 0.48114, 0.8)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ljrm5"]
 
 [sub_resource type="StyleBoxFlat" id="slider_grab"]
 content_margin_left = 0.0
@@ -802,6 +797,13 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="separator"]
+content_margin_left = 0.0
+content_margin_top = 0.5
+content_margin_right = 0.0
+content_margin_bottom = 0.5
+bg_color = Color(0.321606, 0.385234, 0.48114, 0.8)
 
 [resource]
 default_font_size = 16
@@ -1046,7 +1048,7 @@ HScrollBar/styles/grabber_highlight = SubResource("scroll_grab_hover")
 HScrollBar/styles/grabber_pressed = SubResource("scroll_grab_hover")
 HScrollBar/styles/scroll = SubResource("scroll_track")
 HScrollBar/styles/scroll_focus = SubResource("scroll_track")
-HSeparator/styles/separator = SubResource("separator")
+HSeparator/styles/separator = SubResource("StyleBoxEmpty_ljrm5")
 HSlider/icons/grabber = ExtResource("grabber")
 HSlider/icons/grabber_disabled = ExtResource("grabber_disabled")
 HSlider/icons/grabber_highlight = ExtResource("grabber_highlight")

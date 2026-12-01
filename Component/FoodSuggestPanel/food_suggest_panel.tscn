@@ -75,6 +75,7 @@ layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_bhunq")
 
 [node name="TypeFood" type="Label" parent="Container/Information" unique_id=1622155614]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 text = "Dinner"

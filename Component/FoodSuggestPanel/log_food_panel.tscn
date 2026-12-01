@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://b4ap727t0dwfh"]
+
+[ext_resource type="Script" uid="uid://dc75jv6b3wcv6" path="res://Component/FoodSuggestPanel/Script/log_food.gd" id="1_6lka8"]
+[ext_resource type="FontFile" uid="uid://drhtif4f5mw2" path="res://Asset/Font/Ubuntu/Ubuntu-Regular.ttf" id="2_hevhv"]
+[ext_resource type="Texture2D" uid="uid://08r5rb57byle" path="res://Asset/Image/NasiPadang.jpg" id="2_w5ksi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_km2r4"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.7402906, 0.7455857, 0.7143054, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_km2r4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bhunq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1esiv"]
+font_size = 13
+font_color = Color(0.42806667, 0.8322572, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_km2r4"]
+base_font = ExtResource("2_hevhv")
+variation_embolden = 0.82
+
+[sub_resource type="LabelSettings" id="LabelSettings_6fhyq"]
+font = SubResource("FontVariation_km2r4")
+font_color = Color(0.3172787, 0.31727865, 0.31727865, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_6f8o3"]
+base_font = ExtResource("2_hevhv")
+
+[sub_resource type="LabelSettings" id="LabelSettings_jfoer"]
+font = SubResource("FontVariation_6f8o3")
+font_size = 12
+font_color = Color(0.10690612, 0.10970887, 0.10116223, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6mq66"]
+
+[node name="LogFoodPanel" type="PanelContainer" unique_id=960954013]
+custom_minimum_size = Vector2(0, 84.945)
+offset_right = 258.0
+offset_bottom = 86.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_km2r4")
+script = ExtResource("1_6lka8")
+
+[node name="Container" type="HBoxContainer" parent="." unique_id=146230525]
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+
+[node name="VSeparator2" type="VSeparator" parent="Container" unique_id=33346252]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+theme_override_styles/separator = SubResource("StyleBoxEmpty_km2r4")
+
+[node name="FoodTexture" type="TextureRect" parent="Container" unique_id=2003323562]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_w5ksi")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Information" type="VBoxContainer" parent="Container" unique_id=1238139304]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HSeparator2" type="HSeparator" parent="Container/Information" unique_id=760669640]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_bhunq")
+
+[node name="TypeFood" type="Label" parent="Container/Information" unique_id=1622155614]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+text = "Dinner"
+label_settings = SubResource("LabelSettings_1esiv")
+
+[node name="NameFood" type="Label" parent="Container/Information" unique_id=373264688]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Nasi Goreng"
+label_settings = SubResource("LabelSettings_6fhyq")
+clip_text = true
+
+[node name="Composition" type="Label" parent="Container/Information" unique_id=1593766797]
+layout_mode = 2
+size_flags_vertical = 1
+text = "30g protein 
+58g carb - 12g fat - 100 kcal"
+label_settings = SubResource("LabelSettings_jfoer")
+clip_text = true
+
+[node name="HSeparator" type="HSeparator" parent="Container/Information" unique_id=695758897]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_bhunq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container" unique_id=1590727327]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Clear" type="Button" parent="Container/VBoxContainer" unique_id=1287947353]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "clear"
+clip_text = true
+
+[node name="VSeparator" type="VSeparator" parent="Container" unique_id=1312123707]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+theme_override_styles/separator = SubResource("StyleBoxEmpty_6mq66")
+
+[connection signal="pressed" from="Container/VBoxContainer/Clear" to="." method="_on_clear_pressed"]
