@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvidrau4m6vqx"]
 
-[ext_resource type="Theme" uid="uid://bjn2g4jdcu67v" path="res://addons/gohud/themes/gohud_dark.tres" id="1_l4ygr"]
 [ext_resource type="Theme" uid="uid://15muj8tp0kn2" path="res://addons/gohud/themes/gohud_material_light.tres" id="1_ynj3n"]
+[ext_resource type="Theme" uid="uid://bjn2g4jdcu67v" path="res://addons/gohud/themes/gohud_dark.tres" id="1_yygku"]
 [ext_resource type="Script" uid="uid://cna3drfwowmsh" path="res://Display/MainMenu/Script/main_menu.gd" id="2_wr31l"]
 [ext_resource type="Texture2D" uid="uid://72rnbggs7qri" path="res://addons/gohud/icons/default/home.svg" id="3_prsyg"]
 [ext_resource type="LabelSettings" uid="uid://04lir5pak1w" path="res://Saves/Theme/Judul.tres" id="3_y86a1"]
@@ -270,7 +270,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_l4ygr")
+theme = ExtResource("1_yygku")
 script = ExtResource("2_wr31l")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1134592368]
